@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 /** Shared frame for Privacy, Terms and Support. `draft` shows an honest banner until the owner approves the text. */
-export function LegalPage({ overline, title, updated, draft = true, children }: { overline: string; title: string; updated: string; draft?: boolean; children: ReactNode }) {
+export function LegalPage({ overline, title, updated, draft = false, children }: { overline: string; title: string; updated: string; draft?: boolean; children: ReactNode }) {
   return (
     <div className="bg-ink pb-32 pt-36 md:pt-44">
       <div className="mx-auto max-w-[760px] px-6">

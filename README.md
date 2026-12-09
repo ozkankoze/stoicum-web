@@ -21,8 +21,8 @@ npm run typecheck
 | Path | Content |
 | --- | --- |
 | `/` | Hero, Philosophy, 90-Day Journey (9 chapters), Academy (4 AI mentors), Listen to Wisdom, Daily Practice, Membership, final CTA |
-| `/privacy/` | Privacy Policy — **DRAFT**, `[OWNER]` gaps marked |
-| `/terms/` | Terms of Use — **DRAFT**, `[OWNER]` gaps marked |
+| `/privacy/` | Privacy Policy |
+| `/terms/` | Terms of Use |
 | `/support/` | Contact + FAQ |
 | `/journal/` | Article index (empty; see `src/lib/articles.ts`) |
 | `/sitemap.xml`, `/robots.txt`, `/og.jpg` | SEO |
@@ -38,8 +38,8 @@ rendered as "Coming soon" (never links) until `SITE.appStoreUrl` / `SITE.webAppU
 - DNS at Cloudflare: `CNAME @ → <vercel-dns host>` and `CNAME www → stoicum.net`, both DNS only (not proxied).
   Email records (MX, SPF, DKIM, DMARC, Resend) are separate and must not be changed for the website.
 
-## Before going live
+## Legal pages
 
-- Owner + legal review of `/privacy` and `/terms`; remove the draft banner (`draft` prop in `LegalPage`).
-- Fill `[OWNER]` items: controller name/address, legal bases, US transfers, KVKK notice, minimum age, refund wording, governing law.
-- Schedule `ai_prune_requests(30)` in the backend (the 30-day metadata promise depends on it).
+`/privacy` and `/terms` are final (owner-approved 2026-12-09). Keep them in sync with the app (docs/PRIVACY_MENTOR.md,
+SECURITY.md). The 30-day metadata promise depends on the `stoicum-ai-prune-requests` pg_cron job.
+
