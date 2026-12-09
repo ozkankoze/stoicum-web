@@ -1,0 +1,176 @@
+@import 'tailwindcss';
+
+/* STOICUM design tokens — mirrored from the app (src/theme/tokens.ts): charcoal, antique gold, ivory. */
+@theme {
+  --color-ink: #0b0c0a;
+  --color-charcoal: #10110f;
+  --color-coal: #171815;
+  --color-card: #1d1f1b;
+  --color-line: #2c2e28;
+  --color-line-soft: #23251f;
+  --color-gold: #c5a46d;
+  --color-gold-soft: #a88a57;
+  --color-gold-deep: #7d6640;
+  --color-ivory: #efe8da;
+  --color-parchment: #d9d0bf;
+  --color-muted: #9a958a;
+  --color-faint: #6f6b62;
+
+  --font-serif: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  --font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
+
+  --tracking-overline: 0.28em;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(197 164 109 / 0.35);
+  color: var(--color-ivory);
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+/* Overline: small spaced capitals in antique gold (the app's section labels). */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-overline);
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 0.95;
+}
+
+.rule-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-deep), transparent);
+}
+
+/* Subtle film grain over dark surfaces (CSS only, no image request). */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.9'/></svg>");
+  mix-blend-mode: overlay;
+}
+
+/* Reveal on scroll — only when motion is allowed and JS has marked the page. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 1s cubic-bezier(0.2, 0.7, 0.2, 1), transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero-light {
+    animation: none !important;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.hero-light {
+  animation: breathe 9s ease-in-out infinite;
+}
+
+/* Legal / long-form prose */
+.prose-stoic h2 {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  line-height: 1.15;
+  color: var(--color-ivory);
+  margin: 3rem 0 1rem;
+}
+.prose-stoic h3 {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-ivory);
+  margin: 1.8rem 0 0.6rem;
+}
+.prose-stoic p,
+.prose-stoic li {
+  color: var(--color-parchment);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.prose-stoic p {
+  margin: 0 0 1rem;
+}
+.prose-stoic ul {
+  list-style: none;
+  margin: 0 0 1.2rem;
+  padding: 0;
+}
+.prose-stoic li {
+  position: relative;
+  padding-left: 1.25rem;
+  margin-bottom: 0.45rem;
+}
+.prose-stoic li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 0.45rem;
+  height: 1px;
+  background: var(--color-gold);
+}
+.prose-stoic a {
+  color: var(--color-gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.prose-stoic strong {
+  color: var(--color-ivory);
+  font-weight: 600;
+}
