@@ -30,14 +30,13 @@ npm run typecheck
 Content facts (chapters, mentors, audio titles) live in `src/lib/site.ts` and mirror the app's data. App Store and web sign-in are
 rendered as "Coming soon" (never links) until `SITE.appStoreUrl` / `SITE.webAppUrl` are set.
 
-## Deploy (Cloudflare Pages, free) — NOT done yet
+## Deploy (live)
 
-1. Push this folder to a GitHub repo (e.g. `stoicum-web`).
-2. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git.
-3. Framework preset: *None*. Build command: `npm run build`. Output directory: `out`. Env: `NODE_VERSION=22`.
-4. Check the `*.pages.dev` preview.
-5. Only after approval: Custom domains → add `stoicum.net` (and `www`). Cloudflare adds the CNAME itself; existing MX/SPF/DKIM/DMARC
-   records for Email Routing and Resend are not touched.
+- GitHub: `ozkankoze/stoicum-web` (public). Vercel project `stoicum-web` (team 333, Pro), Next.js preset, default settings.
+- Every push to `main` deploys to production automatically.
+- Domains: `stoicum.net` (production), `www.stoicum.net` → 308 → `stoicum.net`, `stoicum-web.vercel.app`.
+- DNS at Cloudflare: `CNAME @ → <vercel-dns host>` and `CNAME www → stoicum.net`, both DNS only (not proxied).
+  Email records (MX, SPF, DKIM, DMARC, Resend) are separate and must not be changed for the website.
 
 ## Before going live
 
