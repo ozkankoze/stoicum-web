@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>STOICUM — security check</title>
+<!--
+  STOICUM app (STEP 18.8, M1): Cloudflare Turnstile inside the iOS app's WebView. Loaded only by the app as
+  https://stoicum.net/captcha/?sitekey=<public site key>&theme=dark. It renders the widget (shown only when
+  Cloudflare needs an interaction) and posts {t:'token'|'expired'|'error'|'interactive'|'ready'} to the app.
+  No secrets, no tracking, no cookies of its own. The token is verified by Supabase Auth with the Turnstile secret.
+-->
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; min-height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #w { width: 100%; display: flex; justify-content: center; }
+</style>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var key = q.get('sitekey') || '';
+  var theme = q.get('theme') === 'light' ? 'light' : 'dark';
+  function post(m) {
+    try { if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(JSON.stringify(m)); } catch (e) {}
+  }
+  if (!/^(0x[0-9A-Za-z_-]{16,64}|[123]x0{20}[A-Z]{2})$/.test(key)) { post({ t: 'error', c: 'bad_sitekey' }); return; }
+  var id = null;
+  window.onTurnstileLoad = function () {
+    try {
+      id = window.turnstile.render('#w', {
+        sitekey: key,
+        theme: theme,
+        size: 'flexible',
+        appearance: 'interaction-only',
+        retry: 'auto',
+        'refresh-expired': 'auto',
+        callback: function (token) { post({ t: 'token', v: token }); },
+        'expired-callback': function () { post({ t: 'expired' }); },
+        'timeout-callback': function () { post({ t: 'expired' }); },
+        'error-callback': function (code) { post({ t: 'error', c: String(code || 'unknown') }); return true; },
+        'before-interactive-callback': function () { post({ t: 'interactive', on: true }); },
+        'after-interactive-callback': function () { post({ t: 'interactive', on: false }); },
+        'unsupported-callback': function () { post({ t: 'error', c: 'unsupported' }); }
+      });
+      post({ t: 'ready' });
+    } catch (e) { post({ t: 'error', c: 'render_failed' }); }
+  };
+  window.stoicumReset = function () { try { if (id !== null) window.turnstile.reset(id); } catch (e) { post({ t: 'error', c: 'reset_failed' }); } };
+  window.addEventListener('error', function () { post({ t: 'error', c: 'script_error' }); });
+})();
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer onerror="window.ReactNativeWebView&&window.ReactNativeWebView.postMessage('{&quot;t&quot;:&quot;error&quot;,&quot;c&quot;:&quot;load_failed&quot;}')"></script>
+</head>
+<body><div id="w"></div></body>
+</html>
