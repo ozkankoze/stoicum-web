@@ -1,4 +1,4 @@
-import { ComingSoon } from '@/components/ComingSoon';
+import { AppStoreBadge } from '@/components/AppStoreBadge';
 import { Phone } from '@/components/Phone';
 import { RevealObserver } from '@/components/Reveal';
 import { AUDIO_SAMPLES, CHAPTERS, MENTORS, SITE, fmtDuration } from '@/lib/site';
@@ -49,7 +49,7 @@ export default function Home() {
               <a href="#journey" className="bg-gold px-8 py-4 text-center text-[0.8rem] font-semibold tracking-[0.18em] text-ink uppercase transition-colors hover:bg-ivory">
                 Begin the Journey
               </a>
-              <ComingSoon label="App Store" note="Coming soon on the" variant="badge" />
+              <AppStoreBadge />
             </div>
           </div>
         </div>
@@ -329,9 +329,9 @@ export default function Home() {
             The greatest empire you will ever rule is <span className="italic text-gold">yourself.</span>
           </h2>
           <div className="reveal flex flex-col items-center gap-5">
-            <ComingSoon label="App Store" note="Coming soon on the" variant="badge" />
+            <AppStoreBadge />
             <p className="text-sm text-muted">
-              Follow the launch on{' '}
+              Follow STOICUM on{' '}
               <a className="text-gold underline decoration-gold/40 underline-offset-4" href={SITE.social.instagram} target="_blank" rel="noopener noreferrer">
                 Instagram
               </a>{' '}

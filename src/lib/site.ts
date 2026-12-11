@@ -13,8 +13,8 @@ export const SITE = {
     tiktok: 'https://www.tiktok.com/@stoicum.ai',
     handle: '@stoicum.ai',
   },
-  /** Not live yet: shown as "Coming soon", never linked. */
-  appStoreUrl: null as string | null,
+  /** Live on the App Store since 11 December 2026. */
+  appStoreUrl: 'https://apps.apple.com/app/id6844432538',
   webAppUrl: null as string | null, // app.stoicum.net (phase 2)
 };
 
